@@ -1,0 +1,19 @@
+{
+  "name": "Bitácora de Campo — Campaña Portilla",
+  "short_name": "Bitácora",
+  "description": "Captura de campo offline-first para la campaña de Jorge Portilla en Tulum.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f2e9",
+  "theme_color": "#430e25",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "../favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

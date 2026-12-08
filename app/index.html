@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#430e25" />
+  <title>Bitácora de Campo — Campaña Portilla</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="app-body">
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="nav__brand" href="../manual.html">
+        <span class="nav__logo">JP</span>
+        <span class="nav__name">Bitácora <strong>de campo</strong></span>
+      </a>
+      <span class="sync-badge" id="syncBadge" data-state="offline">…</span>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ===== PERFIL DEL BRIGADISTA ===== -->
+    <section class="card" id="profileCard" hidden>
+      <h2 class="card__title">¿Quién captura?</h2>
+      <p class="card__note">Solo se pide la primera vez. Tu nombre va en cada reporte.</p>
+      <label class="field">
+        <span class="field__label">Tu nombre</span>
+        <input type="text" id="brigadistaInput" placeholder="Ej. Ana María" autocomplete="name" />
+      </label>
+      <button class="btn btn--primary btn--block" id="saveProfileBtn">Guardar y empezar</button>
+    </section>
+
+    <!-- ===== NUEVO REPORTE ===== -->
+    <form class="card" id="reportForm" autocomplete="off">
+      <h2 class="card__title">Nuevo reporte</h2>
+
+      <div class="field">
+        <span class="field__label">Tipo de registro</span>
+        <div class="seg" id="tipoSeg" role="radiogroup">
+          <button type="button" class="seg__opt" data-tipo="dolencia">🩹 Dolencia</button>
+          <button type="button" class="seg__opt" data-tipo="escasez">🪣 Escasez</button>
+          <button type="button" class="seg__opt" data-tipo="inquietud">💬 Inquietud</button>
+          <button type="button" class="seg__opt" data-tipo="propuesta">💡 Propuesta</button>
+          <button type="button" class="seg__opt" data-tipo="contacto">🤝 Contacto</button>
+        </div>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Localidad o colonia *</span>
+        <input type="text" id="localidad" list="localidades" placeholder="Ej. Col. Huracanes" required />
+        <datalist id="localidades">
+          <option value="Tulum Centro"></option>
+          <option value="Col. Huracanes"></option>
+          <option value="Col. La Veleta"></option>
+          <option value="Col. Tumben Kaa"></option>
+          <option value="Akumal"></option>
+          <option value="Chemuyil"></option>
+          <option value="Cobá"></option>
+          <option value="Macario Gómez"></option>
+          <option value="Francisco Uh May"></option>
+          <option value="Manuel Antonio Ay"></option>
+          <option value="Chanchén Palmar"></option>
+          <option value="Rancho San Felipe"></option>
+          <option value="Chancah Derrepente"></option>
+        </datalist>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Tema *</span>
+        <select id="tema" required>
+          <option value="">Elige un tema…</option>
+          <option value="agua">Agua</option>
+          <option value="drenaje">Drenaje / aguas negras</option>
+          <option value="seguridad">Seguridad / narco</option>
+          <option value="alumbrado">Alumbrado</option>
+          <option value="calles">Calles / pavimento</option>
+          <option value="transporte">Transporte</option>
+          <option value="salud">Salud</option>
+          <option value="educacion">Educación</option>
+          <option value="basura">Basura / relleno</option>
+          <option value="ambiente">Ambiente / sargazo / cenotes</option>
+          <option value="empleo">Empleo / economía</option>
+          <option value="tramites">Trámites / corrupción</option>
+          <option value="otro">Otro</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field__label">¿Qué dijo el vecino? *</span>
+        <textarea id="descripcion" rows="3" placeholder="Ej. Llevan 3 años sin agua constante, se tandea cada tercer día…" required></textarea>
+      </label>
+
+      <details class="field extras">
+        <summary>Contacto del vecino (opcional)</summary>
+        <label class="field">
+          <span class="field__label">Nombre del vecino</span>
+          <input type="text" id="vecino" placeholder="Solo si acepta compartirlo" />
+        </label>
+        <label class="field">
+          <span class="field__label">Teléfono</span>
+          <input type="tel" id="telefono" placeholder="Solo si acepta ser contactado" inputmode="tel" />
+        </label>
+      </details>
+
+      <div class="field__row">
+        <button type="button" class="btn btn--ghost btn--tool" id="geoBtn">📍 Ubicación</button>
+        <label class="btn btn--ghost btn--tool" for="foto">📷 Foto</label>
+        <input type="file" id="foto" accept="image/*" capture="environment" hidden />
+      </div>
+      <p class="field__hint" id="geoHint"></p>
+      <p class="field__hint" id="fotoHint"></p>
+
+      <button type="submit" class="btn btn--primary btn--block">Guardar reporte</button>
+      <p class="card__note">Se guarda en este teléfono aunque no haya señal.</p>
+    </form>
+
+    <!-- ===== COLA DE REPORTES ===== -->
+    <section class="card">
+      <div class="queue__head">
+        <h2 class="card__title">Reportes en este teléfono</h2>
+        <span class="queue__count" id="queueCount">0</span>
+      </div>
+      <ul class="queue" id="queueList"></ul>
+      <p class="card__note" id="queueEmpty">Sin reportes todavía. El primero se captura en la siguiente conversación.</p>
+      <button class="btn btn--ghost btn--block" id="clearSyncedBtn" hidden>Limpiar ya sincronizados</button>
+    </section>
+
+    <!-- ===== ACCIONES ===== -->
+    <section class="card">
+      <h2 class="card__title">Respaldo y envío</h2>
+      <div class="actions">
+        <button class="btn btn--ghost btn--tool" id="syncNowBtn">↻ Sincronizar</button>
+        <button class="btn btn--ghost btn--tool" id="exportCsvBtn">⬇ CSV</button>
+        <button class="btn btn--ghost btn--tool" id="exportJsonBtn">⬇ JSON</button>
+        <button class="btn btn--ghost btn--tool" id="waBtn">✆ WhatsApp</button>
+      </div>
+      <p class="card__note" id="syncMsg"></p>
+    </section>
+
+    <p class="app-footer">
+      Documento interno de campaña · Los datos personales nunca se publican.
+      <a href="../manual.html">Ver manual operativo</a>
+    </p>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -743,6 +743,44 @@ body {
   font-weight: 800;
 }
 
+/* ---------- Pasos (manual operativo) ---------- */
+.steps {
+  list-style: none;
+  counter-reset: paso;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+  margin-top: 2rem;
+}
+.steps__item {
+  counter-increment: paso;
+  background: var(--white);
+  border: 1px solid rgba(67, 14, 37, 0.06);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(67, 14, 37, 0.08);
+  padding: 1.8rem;
+  position: relative;
+}
+.steps__item::before {
+  content: counter(paso, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.9rem;
+  color: var(--gold-500);
+  margin-bottom: 0.6rem;
+}
+.steps__item h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--guinda-900);
+  margin-bottom: 0.5rem;
+}
+.steps__item p {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
 /* ---------- Footer ---------- */
 .footer {
   background: var(--guinda-900);
@@ -807,7 +845,9 @@ body {
   .timeline { grid-template-columns: 1fr; }
   .sources { grid-template-columns: 1fr; }
   .foda { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 560px) {
   .stats-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
 }
