@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Escucha — Campaña Portilla | Documento interno</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body class="internal">
+
+  <div class="internal-banner">Documento interno · Uso exclusivo del equipo de campaña</div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="panel.html">
+        <span class="nav__logo">JP</span>
+        <span class="nav__name">Panel de <strong>escucha</strong></span>
+      </a>
+      <nav class="nav__links">
+        <a href="manual.html">Manual</a>
+        <a href="#registros">Registros</a>
+        <a href="app/" class="nav__cta">Abrir la app</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== ENCABEZADO ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="hero__eyebrow">Consolidado de la bitácora de campo</p>
+      <h1 class="hero__title">Lo que Tulum nos dice,<br /><span>en un solo tablero.</span></h1>
+      <p class="hero__lead">
+        Aquí se junta lo que cada brigadista capturó en la app: sus propios
+        reportes, los archivos que exportan por WhatsApp y, cuando exista,
+        la sincronización remota.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FUENTES DE DATOS ===== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="card">
+        <h2 class="card__title">Fuentes de datos</h2>
+        <div class="actions">
+          <button class="btn btn--primary btn--tool" id="loadLocalBtn">📱 Este teléfono</button>
+          <label class="btn btn--ghost btn--tool" for="importFiles">⬆ Importar archivos</label>
+          <input type="file" id="importFiles" accept=".json,.csv" multiple hidden />
+          <button class="btn btn--ghost btn--tool" id="loadRemoteBtn">↻ URL remota</button>
+          <button class="btn btn--ghost btn--tool" id="clearBtn">🗑 Vaciar</button>
+        </div>
+        <div class="remote-row">
+          <input type="url" id="remoteUrl" placeholder="URL remota (CSV de Google Sheets publicado u otro JSON)" />
+          <button class="btn btn--ghost btn--tool" id="saveRemoteBtn" style="flex:0 0 auto">Guardar URL</button>
+        </div>
+        <p class="card__note" id="sourceMsg">
+          Flujo: cada brigadista exporta su bitácora (CSV o JSON) y la manda por WhatsApp → aquí se importa y se deduplica solo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CIFRAS ===== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <strong class="stat-card__num" id="statTotal">0</strong>
+          <span class="stat-card__label">reportes capturados</span>
+          <span class="stat-card__detail" id="statBrig">— brigadistas</span>
+        </article>
+        <article class="stat-card">
+          <strong class="stat-card__num" id="statHoy">0</strong>
+          <span class="stat-card__label">reportes de hoy</span>
+          <span class="stat-card__detail" id="statSemana">— esta semana</span>
+        </article>
+        <article class="stat-card">
+          <strong class="stat-card__num" id="statColonias">0</strong>
+          <span class="stat-card__label">colonias y localidades</span>
+          <span class="stat-card__detail" id="statTop">— la más reportada</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GRÁFICAS ===== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="charts">
+        <div class="card">
+          <h2 class="card__title">Por tipo</h2>
+          <div class="bars" id="chartTipo"></div>
+        </div>
+        <div class="card">
+          <h2 class="card__title">Por tema</h2>
+          <div class="bars" id="chartTema"></div>
+        </div>
+        <div class="card">
+          <h2 class="card__title">Por colonia</h2>
+          <div class="bars" id="chartColonia"></div>
+        </div>
+        <div class="card">
+          <h2 class="card__title">Últimos 14 días</h2>
+          <div class="bars" id="chartDias"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REGISTROS ===== -->
+  <section class="section--tight" id="registros" style="padding-bottom:5rem">
+    <div class="container">
+      <div class="card">
+        <div class="queue__head">
+          <h2 class="card__title">Registros</h2>
+          <span class="queue__count" id="regCount">0</span>
+        </div>
+        <div class="filters">
+          <input type="search" id="fBuscar" placeholder="Buscar en descripción, colonia, vecino…" />
+          <select id="fTipo"><option value="">Todos los tipos</option></select>
+          <select id="fTema"><option value="">Todos los temas</option></select>
+          <select id="fColonia"><option value="">Todas las colonias</option></select>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Fecha</th><th>Tipo</th><th>Colonia</th><th>Tema</th>
+                <th>Descripción</th><th>Vecino</th><th>Brigadista</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+          <p class="card__note" id="tableEmpty">Sin registros todavía. Importa archivos o carga los de este teléfono.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn--ghost btn--tool" id="expCsvBtn">⬇ Exportar CSV consolidado</button>
+          <button class="btn btn--ghost btn--tool" id="expJsonBtn">⬇ Exportar JSON consolidado</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <span class="nav__logo">JP</span>
+        <p class="footer__tag">Panel de escucha · Campaña Portilla</p>
+      </div>
+      <div class="footer__links">
+        <a href="manual.html">Manual</a>
+        <a href="app/">La app</a>
+        <a href="index.html">Sitio público</a>
+      </div>
+      <div>
+        <p class="footer__legal">Documento interno · No distribuir fuera del equipo de campaña · Tulum, Quintana Roo</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="panel.js"></script>
+</body>
+</html>

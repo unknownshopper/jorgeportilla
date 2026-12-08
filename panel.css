@@ -1,0 +1,199 @@
+/* ============================================================
+   Panel de Escucha — consolidado de la bitácora de campo
+   ============================================================ */
+
+/* ---------- Tarjetas base (comparte estilo con la app) ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid rgba(67, 14, 37, 0.07);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(67, 14, 37, 0.08);
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.1rem;
+}
+.card__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--guinda-900);
+}
+.card__note {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.card__note:empty { display: none; }
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.btn--tool {
+  flex: 1;
+  min-width: 140px;
+  text-align: center;
+  font-size: 0.88rem;
+  padding: 0.75rem 0.8rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.remote-row {
+  display: flex;
+  gap: 0.6rem;
+}
+.remote-row input {
+  flex: 1;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--sand-100);
+  border: 1.5px solid rgba(67, 14, 37, 0.14);
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+}
+.remote-row input:focus {
+  outline: none;
+  border-color: var(--guinda-600);
+  box-shadow: 0 0 0 3px rgba(159, 34, 65, 0.12);
+}
+
+/* ---------- Encabezado de contador ---------- */
+.queue__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.queue__count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--guinda-600);
+  background: rgba(159, 34, 65, 0.08);
+  border-radius: 999px;
+  min-width: 2.4rem;
+  height: 2.4rem;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 0.6rem;
+}
+
+/* ---------- Gráficas de barras ---------- */
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+.bars {
+  display: grid;
+  gap: 0.55rem;
+}
+.bars__row {
+  display: grid;
+  grid-template-columns: minmax(90px, 150px) 1fr 2.6rem;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.82rem;
+}
+.bars__label {
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bars__track {
+  height: 14px;
+  background: var(--sand-200);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.bars__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--guinda-600), var(--gold-500));
+  min-width: 4px;
+}
+.bars__num {
+  font-weight: 700;
+  color: var(--guinda-600);
+  text-align: right;
+}
+.bars__empty {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ---------- Filtros ---------- */
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 0.6rem;
+}
+.filters input,
+.filters select {
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--sand-100);
+  border: 1.5px solid rgba(67, 14, 37, 0.14);
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  width: 100%;
+}
+.filters input:focus,
+.filters select:focus {
+  outline: none;
+  border-color: var(--guinda-600);
+  box-shadow: 0 0 0 3px rgba(159, 34, 65, 0.12);
+}
+
+/* ---------- Tabla ---------- */
+.table-wrap { overflow-x: auto; }
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.table th {
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--guinda-600);
+  padding: 0.6rem 0.7rem;
+  border-bottom: 2px solid rgba(67, 14, 37, 0.12);
+  white-space: nowrap;
+}
+.table td {
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid rgba(67, 14, 37, 0.07);
+  color: var(--ink);
+  vertical-align: top;
+}
+.table td.desc {
+  max-width: 320px;
+}
+.table tr:hover td { background: rgba(159, 34, 65, 0.03); }
+.table .tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.14);
+  color: var(--gold-600);
+  white-space: nowrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .charts { grid-template-columns: 1fr; }
+  .filters { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .filters { grid-template-columns: 1fr; }
+  .remote-row { flex-direction: column; }
+  .bars__row { grid-template-columns: minmax(70px, 110px) 1fr 2.2rem; }
+}
